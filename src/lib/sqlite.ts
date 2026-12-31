@@ -165,7 +165,7 @@ export function deleteDatabaseComment(id: string): void {
 export function databaseStorageInfo() {
   return {
     mode: fileHandle ? ("file" as const) : ("demo" as const),
-    storageLabel: fileHandle?.name ?? "デモ · この画面を閉じると消えます",
+    storageLabel: fileHandle?.name ?? "未保存 · この画面を閉じると消えます",
     fileSupported: Boolean(
       (window as PickerWindow).showOpenFilePicker &&
       (window as PickerWindow).showSaveFilePicker,

@@ -6,7 +6,7 @@ Windows 版は C# と SQLite で動きます。初回起動時の保存先は `%
 
 Web 版も実体のある `.db` ファイルに保存できます。PC の Chrome または Edge で開き、DBファイルを作成するか、既存のファイルを選びます。以後、変更を保存するたびにファイルへ書き込みます。「DBを作成」は空のライブラリを作り、「名前を付けて保存」は現在の内容をコピーします。Web版を開き直したときは、もう一度ファイルを選びます。ファイルへの許可やパスをブラウザに永続保存しません。ブラウザの対応状況は [Chrome の File System Access API 解説](https://developer.chrome.com/docs/capabilities/web-apis/file-system-access)を参照してください。
 
-ファイル未選択のデモはメモリ上だけで動きます。タブを閉じると変更が消えます。作品・メモ・コメントの保存に localStorage や IndexedDB は使いません。
+DBファイル未選択時は空の状態で起動し、メモリ上だけで動きます。タブを閉じると変更が消えます。作品・メモ・コメントの保存に localStorage や IndexedDB は使いません。
 
 Windows 版とWeb版は `docs/schema.sqlite.sql` の同じ形式を使います。Web版の読み込み上限は25 MBです。別のソフトがファイルを書き換えていた場合、Web版は上書きを止めてエラーを表示します。同じDBファイルをWindows版とWeb版で同時に編集せず、片方を閉じてから開き直してください。ファイルをOneDrive等で共有する場合も同時編集には使わず、受け渡し用にしてください。
 

@@ -84,7 +84,7 @@ export function useLibrary(
       ? "SQLite データベース"
       : useCloud
         ? "共有ライブラリ"
-        : "デモ · この画面を閉じると消えます",
+        : "未保存 · この画面を閉じると消えます",
     fileSupported: true,
   });
   const stateRef = useRef(state);

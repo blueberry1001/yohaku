@@ -10,12 +10,12 @@
 | --- | --- |
 | Windows版 | C#とSQLite。初回は `%LocalAppData%\Yohaku\library.db`。保存先を変更できます。 |
 | Web版・DBファイルを選択 | PCのChrome / Edgeで、自分で選んだ `.db` ファイルに保存します。 |
-| Web版・デモ | メモリ上だけで動きます。タブを閉じると変更が消えます。 |
+| Web版・DB未選択 | 空の状態で起動し、メモリ上だけで動きます。タブを閉じると変更が消えます。 |
 | Web版・任意の共同編集 | SupabaseのDB。Googleログインと2人のアカウント登録が必要です。 |
 
 作品データをブラウザのlocalStorageやIndexedDBには保存しません。Web版とWindows版は同じSQLiteファイルを使えます。同じファイルを両方で同時に編集せず、片方を閉じてから開き直してください。
 
-設定の「新しいDB」は空のライブラリを作成します。「DBを書き出す」は現在の内容を別ファイルへ保存します。デモで試した変更を残す場合は「DBを書き出す」を選びます。Web版は開き直すたびにDBファイルを選択します。JSONでのバックアップ・追加読み込みもできます。
+設定の「新しいDB」は空のライブラリを作成します。「DBを書き出す」は現在の内容を別ファイルへ保存します。DBファイルを開かずに追加した変更を残す場合は「DBを書き出す」を選びます。Web版は開き直すたびにDBファイルを選択します。JSONでのバックアップ・追加読み込みもできます。
 
 Windows版はリリースのZIPをフォルダーごと展開し、`Yohaku.exe`を起動します。詳しくは[Windows版の説明](desktop/README.md)を参照してください。
 
@@ -54,4 +54,4 @@ npm run desktop:publish
 
 画面はReact・TypeScript・Vite、Webのファイル操作はsql.js、Windowsの保存処理はC#・Microsoft.Data.Sqliteで実装しています。SQLiteのスキーマは[docs/schema.sqlite.sql](docs/schema.sqlite.sql)、任意のクラウド設定は[supabase/schema.sql](supabase/schema.sql)です。
 
-サンプル作品の画像、アイコン、フォントの出典は[素材クレジット](docs/MEDIA-CREDITS.md)をご覧ください。サンプルの観察メモとタグは使い方を示す記入例です。
+アイコン、フォントの出典は[素材クレジット](docs/MEDIA-CREDITS.md)をご覧ください。

@@ -101,7 +101,7 @@ export function Settings({
           </div>
           {library.mode === "demo" && (
             <p className="setting-help">
-              サンプルの変更は終了すると消えます。変更を残すには「DBを書き出す」を選んでください。
+              DBファイルを開いていないため、画面を閉じると変更は消えます。残すには「DBを書き出す」を選んでください。
             </p>
           )}
           <div className="settings-actions">

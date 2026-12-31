@@ -23,12 +23,10 @@ import {
   IconFilterOff,
   IconArrowUpRight,
   IconFilePlus,
-  IconDeviceDesktop,
 } from "@tabler/icons-react";
 import { useLibrary } from "./lib/useLibrary";
 import { searchArtworks } from "./lib/search";
 import type { Artwork, ArtworkDraft, ArtworkKind } from "./lib/types";
-import { sampleArtworks, sampleComments } from "./data/samples";
 import { ArtworkCard } from "./components/ArtworkCard";
 import { ArtworkEditor } from "./components/ArtworkEditor";
 import { Detail } from "./components/Detail";
@@ -44,7 +42,7 @@ function preference(key: string, fallback: string) {
   }
 }
 export default function App() {
-  const library = useLibrary(sampleArtworks, sampleComments);
+  const library = useLibrary();
   const [query, setQuery] = useState(""),
     deferredQuery = useDeferredValue(query),
     [kind, setKind] = useState<ArtworkKind | "all">("all"),
@@ -270,7 +268,7 @@ export default function App() {
             <IconDatabase size={18} />
             <span>
               {library.mode === "demo"
-                ? "サンプル"
+                ? "未保存"
                 : library.mode === "cloud"
                   ? "共有ライブラリ"
                   : library.storageLabel}
@@ -303,9 +301,6 @@ export default function App() {
             <span className="count-label">{results.length}</span>
           </div>
           <div className="header-actions">
-            {library.mode === "demo" && (
-              <span className="demo-label">サンプル</span>
-            )}
             <IconButton
               label="DBを開く"
               onClick={() => void act(library.openDatabase, "DBを開きました")}
@@ -426,7 +421,7 @@ export default function App() {
           <div className="demo-bar">
             <span>
               <IconDatabase size={16} />
-              未保存のサンプル
+              DB未選択 · この画面を閉じると消えます
             </span>
             <button
               onClick={() =>
@@ -525,20 +520,6 @@ export default function App() {
             ))}
           </div>
         )}
-        {library.mode === "demo" && view !== "board" && (
-          <footer className="library-footer">
-            <span>パブリックドメイン作品 / 練習用メモ</span>
-            <a
-              href="https://github.com/blueberry1001/yohaku/releases/latest"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <IconDeviceDesktop size={15} />
-              Windows版
-              <IconArrowUpRight size={13} />
-            </a>
-          </footer>
-        )}
       </main>
       {editing !== undefined && (
         <ArtworkEditor
@@ -559,9 +540,7 @@ export default function App() {
               });
             setEditing(undefined);
             notify(
-              library.mode === "demo"
-                ? "サンプル内で更新しました"
-                : "保存しました",
+              library.mode === "demo" ? "一時保存しました" : "保存しました",
             );
           }}
         />
